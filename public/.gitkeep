@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#170d2e">
+<title>Smart Earning — Purple Edition</title>
+<style>
+:root{--bg:#10091f;--panel:#1c1233;--panel2:#281747;--line:#3b285c;--gold:#f6c86b;--purple:#8755e8;--text:#fffaff;--muted:#b9aacd;--green:#54d6a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#492779 0%,#170d2e 44%,#0d0818 100%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Arial}
+.app{max-width:520px;margin:auto;min-height:100vh;padding-bottom:86px;background:linear-gradient(180deg,transparent,#0d0818aa)}
+header{padding:22px 18px 14px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#a77aff,#5e2bb2);display:grid;place-items:center;font-size:23px;box-shadow:0 6px 20px #8d52e855}
+.brand b{font-size:19px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
+.avatar{border:1px solid var(--line);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;background:#2b1b46;font-size:20px}
+main{padding:0 16px}.welcome{font-size:13px;color:var(--muted);margin:3px 2px 12px}.welcome strong{color:white;font-size:20px;display:block;margin-top:3px}
+.balance{border:1px solid #7955a2;border-radius:22px;padding:18px;background:linear-gradient(120deg,#56308c,#291747 75%);position:relative;overflow:hidden;box-shadow:0 12px 35px #08040e88}
+.balance:after{content:"✦";position:absolute;font-size:120px;color:#ffffff0c;right:12px;top:-26px}
+.balance-head{display:flex;justify-content:space-between;align-items:center;color:#e6d8f8;font-size:12px}
+.balance-amount{font-size:34px;font-weight:850;letter-spacing:.3px;margin:7px 0 2px}.balance-amount span{font-size:16px;color:var(--gold)}
+.balance-foot{font-size:11px;color:#d1c0e8}.wallet-actions{display:flex;gap:9px;margin-top:15px}
+.wallet-actions button{flex:1;background:#ffffff16;border:1px solid #ffffff33;color:white;border-radius:12px;padding:10px;font-weight:700}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 11px}.section-head h2{font-size:17px;margin:0}.section-head a{font-size:12px;color:var(--gold);text-decoration:none}
+.daily{display:flex;align-items:center;gap:12px;padding:14px;border-radius:17px;background:linear-gradient(100deg,#30204c,#211533);border:1px solid var(--line)}
+.gift{width:46px;height:46px;border-radius:14px;background:#5c3b7b;display:grid;place-items:center;font-size:25px}
+.daily .copy{flex:1}.daily b{display:block;font-size:14px}.daily small{color:var(--muted);font-size:11px}
+.daily button,.primary{background:linear-gradient(120deg,#f4cf7b,#d99c42);border:0;border-radius:11px;padding:10px 12px;color:#281637;font-weight:850}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.game{min-height:126px;padding:14px;border-radius:17px;background:linear-gradient(145deg,#2b1b47,#1b1230);border:1px solid var(--line);position:relative;overflow:hidden}
+.game .emoji{font-size:32px;display:block;margin-bottom:9px}.game b{font-size:14px}.game small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.game .tag{position:absolute;right:10px;top:10px;background:#ffffff12;border-radius:20px;padding:4px 7px;font-size:9px;color:#f6d38a}
+.promo{margin-top:17px;padding:15px;border-radius:17px;border:1px dashed #8d6aab;background:#211536}
+.promo b{color:var(--gold)}.promo p{font-size:12px;color:var(--muted);margin:5px 0 0;line-height:1.45}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);padding:10px 9px calc(10px + env(safe-area-inset-bottom));background:#160e25f2;backdrop-filter:blur(15px);border-top:1px solid #392653;display:flex;justify-content:space-around;z-index:5}
+nav button{background:none;border:0;color:#aa9abb;font-size:10px;display:grid;gap:4px;justify-items:center;min-width:56px}nav button span{font-size:19px}nav button.active{color:var(--gold)}
+.screen{display:none}.screen.active{display:block}
+.panel{padding:16px;border-radius:18px;background:var(--panel);border:1px solid var(--line);margin-top:14px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #38274d}.row:last-child{border:0}
+.row small{color:var(--muted)}.hint{color:var(--muted);font-size:11px;line-height:1.5;margin:16px 2px}
+button{cursor:pointer}input{font:inherit}.answer{display:block;width:100%;text-align:left;padding:13px;margin:8px 0;border:1px solid var(--line);border-radius:11px;background:#2b1b47;color:white;font-weight:650}.answer:disabled{opacity:.75}.game-action{margin-top:12px;width:100%}
+@media(min-width:521px){body{padding:20px 0}.app{border:1px solid #35244c;border-radius:28px;overflow:hidden;min-height:calc(100vh - 40px)}nav{bottom:20px;border-radius:0 0 28px 28px}}
+</style></head>
+<body><div class="app">
+<header><div class="brand"><div class="logo">⚡</div><div><b>Smart Earning</b><small>PLAY • LEARN • REWARD</small></div></div><div class="avatar" onclick="go('profile')">👤</div></header>
+<main>
+<section class="screen active" id="home">
+<div class="welcome">नमस्ते, खिलाड़ी!<strong>आज क्या खेलना चाहोगे? 👋</strong></div>
+<div class="balance"><div class="balance-head"><span>⭐ YOUR REWARD POINTS</span><span>● Demo Wallet</span></div><div class="balance-amount" id="points">250 <span>PTS</span></div><div class="balance-foot">आपके गेम रिवॉर्ड पॉइंट्स</div><div class="wallet-actions"><button onclick="go('wallet')">👛 वॉलेट देखें</button><button onclick="go('rewards')">🎁 रिवॉर्ड्स</button></div></div>
+<div class="section-head"><h2>🎁 Daily Bonus</h2><a onclick="go('rewards')">और देखें ›</a></div>
+<div class="daily"><div class="gift">🎁</div><div class="copy"><b>आज का बोनस</b><small>रोज़ लॉगिन करें और पॉइंट्स पाएँ</small></div><button id="claim" onclick="claimDaily()">Claim +10</button></div>
+<div class="section-head"><h2>🎮 Popular Games</h2><a onclick="go('games')">सभी गेम ›</a></div>
+<div class="grid">
+<div class="game" onclick="go('games')"><span class="tag">POPULAR</span><span class="emoji">🧠</span><b>Quiz Challenge</b><small>सवालों के जवाब दो</small></div>
+<div class="game" onclick="go('games')"><span class="emoji">🃏</span><b>Memory Match</b><small>जोड़ी मिलाओ</small></div>
+<div class="game" onclick="go('games')"><span class="emoji">🧩</span><b>Daily Puzzle</b><small>दिमाग लगाओ</small></div>
+<div class="game" onclick="go('games')"><span class="emoji">🔤</span><b>Word Challenge</b><small>शब्द पहचानो</small></div>
+<div class="game" onclick="go('games')"><span class="emoji">🎯</span><b>Number Quest</b><small>नंबर की पहेली</small></div>
+<div class="game" onclick="go('games')"><span class="emoji">🏆</span><b>Daily Tournament</b><small>स्कोर चुनौती</small></div>
+</div>
+<div class="promo"><b>✨ Partner Zone</b><p>यहाँ आगे चलकर ब्रांड ऑफर, स्पॉन्सर्ड चुनौतियाँ और वैध डिस्काउंट कूपन दिखेंगे।</p></div>
+</section>
+<section class="screen" id="games"><div class="section-head"><h2>🎮 Game Lobby</h2><span class="pill">6 GAMES</span></div><div class="grid">
+<div class="game" onclick="openGame('quiz')"><span class="emoji">🧠</span><b>Quiz Challenge</b><small>ज्ञान की चुनौती</small></div><div class="game" onclick="openGame('memory')"><span class="emoji">🃏</span><b>Memory Match</b><small>याददाश्त का खेल</small></div><div class="game" onclick="openGame('puzzle')"><span class="emoji">🧩</span><b>Daily Puzzle</b><small>रोज़ नई पहेली</small></div><div class="game" onclick="openGame('word')"><span class="emoji">🔤</span><b>Word Challenge</b><small>शब्दों का खेल</small></div><div class="game" onclick="openGame('number')"><span class="emoji">🎯</span><b>Number Quest</b><small>नंबर पहेली</small></div><div class="game" onclick="openGame('quiz')"><span class="emoji">🏆</span><b>Daily Tournament</b><small>स्कोर आधारित प्रतियोगिता</small></div></div></section>
+<section class="screen" id="wallet"><div class="section-head"><h2>👛 My Wallet</h2></div><div class="balance"><div class="balance-head">AVAILABLE POINTS</div><div class="balance-amount" id="walletPoints">250 <span>PTS</span></div><div class="balance-foot">डेमो पॉइंट्स — नकद बैलेंस नहीं</div></div><div class="panel"><b>Recent Activity</b><div class="row"><span>Welcome Points</span><b>+250 PTS</b></div><div class="row"><span>Daily bonus</span><small>अभी तक क्लेम नहीं</small></div></div></section>
+<section class="screen" id="rewards"><div class="section-head"><h2>🎁 Rewards Center</h2></div><div class="panel"><div class="row"><span>Daily Login Bonus</span><b>+10 PTS</b></div><div class="row"><span>Quiz सही जवाब</span><b>Points</b></div><div class="row"><span>Partner Coupon</span><small>आने वाला है</small></div></div><p class="hint">वास्तविक रिवॉर्ड केवल वैध प्रायोजक/पार्टनर शर्तों और लागू कानूनों के अनुसार शुरू होंगे।</p></section>
+<section class="screen" id="profile"><div class="section-head"><h2>👤 My Profile</h2></div><div class="panel"><div class="row"><span>खिलाड़ी</span><b>Guest User</b></div><div class="row"><span>Account</span><small>Demo profile</small></div><div class="row"><span>App Version</span><small>Connected Preview 1.2</small></div><div class="row"><span>Login Status</span><b id="loginState">Guest</b></div></div><button class="primary" style="width:100%;margin-top:14px" onclick="go('account')">🔐 Login / Sign up</button><button class="primary" style="width:100%;margin-top:10px" onclick="loadAdmin()">🛠️ Admin Overview</button><p class="hint">असली मोबाइल लॉगिन, OTP और प्रोफाइल सर्वर जोड़ने के अगले चरण में आएँगे।</p></section>
+<section class="screen" id="account"><div class="section-head"><h2>🔐 Account</h2><span class="pill">SECURE API</span></div><div class="panel"><p class="hint">मोबाइल नंबर और कम-से-कम 8 अक्षर का पासवर्ड डालें। असली OTP अभी configure नहीं है।</p><label>Mobile number</label><input id="authMobile" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" style="width:100%;padding:13px;margin:7px 0 12px;border-radius:10px;border:1px solid #62447f;background:#160e25;color:white"><label>Password</label><input id="authPassword" type="password" minlength="8" placeholder="At least 8 characters" style="width:100%;padding:13px;margin:7px 0 12px;border-radius:10px;border:1px solid #62447f;background:#160e25;color:white"><button class="primary" style="width:100%;margin:6px 0" onclick="auth('login')">Login</button><button style="width:100%;margin:6px 0" onclick="auth('signup')">Create account</button><div class="hint" id="authMessage"></div><button onclick="logout()">Logout</button></div></section>
+<section class="screen" id="play"><div class="section-head"><h2 id="playTitle">🎮 Game</h2><a onclick="go('games')">‹ गेम्स पर वापस</a></div><div class="panel" id="playArea"></div></section>
+<section class="screen" id="admin"><div class="section-head"><h2>🛠️ Admin Panel</h2><span class="pill">DEMO</span></div><div class="panel"><b>Dashboard Overview</b><div id="adminOverviewMsg" class="hint">Admin API से डेटा लाने के लिए Admin account से login करें।</div><div class="row"><span>Total Users</span><b>Demo: 128</b></div><div class="row"><span>Games Listed</span><b>6</b></div><div class="row"><span>Reward Points Issued</span><b id="adminPoints">250 PTS</b></div><div class="row"><span>Sponsored Revenue</span><small>Not connected</small></div></div><div class="panel"><b>Reward Settings (preview)</b><div class="row"><span>Quiz correct answer</span><b>+10 PTS</b></div><div class="row"><span>Daily login</span><b>+10 PTS</b></div><div class="row"><span>Memory match</span><b>+5 PTS</b></div><p class="hint">यह केवल एडमिन स्क्रीन का दृश्य डेमो है। असली यूज़र डेटा, कमाई या रिवॉर्ड बदलने के लिए सुरक्षित सर्वर और एडमिन लॉगिन चाहिए।</p></div></section>
+<p class="hint">महत्वपूर्ण: यह YONO से प्रेरित मौलिक purple-gold UI प्रोटोटाइप है, किसी दूसरे ऐप की कॉपी नहीं। अभी इसमें डेमो पॉइंट्स हैं; जमा, दाँव, कैश-विथड्रॉल या वास्तविक भुगतान नहीं। लॉन्च से पहले भारत के लागू गेमिंग/विज्ञापन/डेटा नियमों की कानूनी समीक्षा आवश्यक है।</p>
+</main>
+<nav><button class="active" data-screen="home" onclick="go('home')"><span>🏠</span>Home</button><button data-screen="games" onclick="go('games')"><span>🎮</span>Games</button><button data-screen="wallet" onclick="go('wallet')"><span>👛</span>Wallet</button><button data-screen="rewards" onclick="go('rewards')"><span>🎁</span>Rewards</button><button data-screen="profile" onclick="go('profile')"><span>👤</span>Profile</button></nav>
+</div>
+<script>
+const API_BASE = "";let authToken=localStorage.getItem("se_token")||"";let currentUser=null;let pts=Number(localStorage.getItem('smart_pts_v1')||250);
+function update(){document.getElementById('points').innerHTML=pts+' <span>PTS</span>';document.getElementById('walletPoints').innerHTML=pts+' <span>PTS</span>';localStorage.setItem('smart_pts_v1',pts);if(document.getElementById('adminPoints'))document.getElementById('adminPoints').textContent=pts+' PTS'}
+async function api(path, options={}){let headers={"Content-Type":"application/json",...(options.headers||{})};if(authToken)headers.Authorization="Bearer "+authToken;let r=await fetch(API_BASE+path,{...options,headers});let data=await r.json().catch(()=>({error:"Server response unreadable"}));if(!r.ok)throw new Error(data.error||"Request failed");return data}
+async function syncMe(){if(!authToken){document.getElementById("loginState").textContent="Guest";return}try{let d=await api("/api/me");currentUser=d.user;pts=d.user.points;update();document.getElementById("loginState").textContent=d.user.mobile+(d.user.role==="admin"?" · Admin":"")}catch(e){authToken="";localStorage.removeItem("se_token");currentUser=null;document.getElementById("loginState").textContent="Guest"}}
+async function auth(mode){let msg=document.getElementById("authMessage");msg.textContent="Connecting…";try{let d=await api("/api/auth/"+mode,{method:"POST",body:JSON.stringify({mobile:document.getElementById("authMobile").value.trim(),password:document.getElementById("authPassword").value})});authToken=d.token;localStorage.setItem("se_token",authToken);currentUser=d.user;pts=d.user.points;update();await syncMe();msg.textContent="सफलता! आपका अकाउंट "+(mode==="signup"?"बन गया।":"लॉगिन हो गया।");}catch(e){msg.textContent=e.message}}
+function logout(){authToken="";currentUser=null;localStorage.removeItem("se_token");document.getElementById("loginState").textContent="Guest";document.getElementById("authMessage").textContent="आप लॉग आउट हो गए।"}
+async function award(reason, fallback){if(authToken){try{let d=await api("/api/rewards/claim",{method:"POST",body:JSON.stringify({reason})});pts=d.points;update();return d.awarded}catch(e){alert(e.message);return 0}}pts+=fallback;update();return fallback}
+async function loadAdmin(){go("admin");try{let d=await api("/api/admin/overview");document.getElementById("adminPoints").textContent=d.pointsIssued+" PTS issued";document.getElementById("adminOverviewMsg").textContent="Players: "+d.users+" · Revenue: "+d.revenue}catch(e){document.getElementById("adminOverviewMsg").textContent=e.message+" (Admin login required)"}}
+
+function go(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));window.scrollTo({top:0,behavior:'smooth'})}
+const dk='smart_daily_v1_'+new Date().toDateString();async function claimDaily(){if(authToken){let n=await award("daily_bonus",10);if(n){document.getElementById('claim').textContent='Claimed ✓';document.getElementById('claim').disabled=true}return}if(localStorage.getItem(dk)){alert('आज का बोनस पहले ही लिया जा चुका है।');return}pts+=10;localStorage.setItem(dk,'1');document.getElementById('claim').textContent='Claimed ✓';document.getElementById('claim').disabled=true;update()}
+if(!authToken&&localStorage.getItem(dk)){document.getElementById('claim').textContent='Claimed ✓';document.getElementById('claim').disabled=true}
+function openGame(kind){go('play');let area=document.getElementById('playArea');let title=document.getElementById('playTitle');if(kind==='quiz'){title.textContent='🧠 Quiz Challenge';quizGame(area)}else if(kind==='memory'){title.textContent='🃏 Memory Match';memoryGame(area)}else if(kind==='puzzle'){title.textContent='🧩 Daily Puzzle';quizGame(area,true)}else if(kind==='word'){title.textContent='🔤 Word Challenge';wordGame(area)}else{title.textContent='🎯 Number Quest';numberGame(area)}}
+function quizGame(area,puzzle=false){let questions=puzzle?[['कौन-सा महीना 28 दिन रखता है?',['सिर्फ फरवरी','सभी महीने','जनवरी','जून'],1]]:[['भारत की राजधानी क्या है?',['मुंबई','नई दिल्ली','जयपुर','लखनऊ'],1],['पानी का सूत्र क्या है?',['CO2','O2','H2O','NaCl'],2],['एक सप्ताह में कितने दिन?',['5','6','7','8'],2]];let i=0,done=false;function draw(){done=false;let q=questions[i%questions.length];area.innerHTML='<p class="hint">सही उत्तर पर +10 पॉइंट्स • कोई नकद दाँव नहीं</p><h3>'+q[0]+'</h3>'+q[1].map((v,j)=>'<button class="answer" data-i="'+j+'">'+v+'</button>').join('')+'<div id="feedback" class="hint"></div><button id="nextQ" class="primary game-action" disabled>अगला सवाल</button>';area.querySelectorAll('.answer').forEach(b=>b.onclick=()=>{if(done)return;done=true;let ok=Number(b.dataset.i)===q[2];if(ok){award('quiz_correct',10)}area.querySelector('#feedback').textContent=ok?'बिल्कुल सही! +10 पॉइंट्स':'सही जवाब: '+q[1][q[2]];area.querySelectorAll('.answer').forEach(x=>x.disabled=true);area.querySelector('#nextQ').disabled=false});area.querySelector('#nextQ').onclick=()=>{i++;draw()}}draw()}
+function memoryGame(area){
+ let vals=['🐼','🐼','🍉','🍉','🚀','🚀','🐸','🐸'].sort(()=>Math.random()-.5),first=null,lock=false,found=0;
+ area.innerHTML='<p class="hint">एक जैसी जोड़ियाँ मिलाएँ। सभी जोड़ियाँ मिलने पर +5 पॉइंट्स।</p><div class="grid" id="memgrid">'+vals.map((v,i)=>'<button class="tile" data-v="'+v+'" data-i="'+i+'">❔</button>').join('')+'</div><div id="memmsg" class="hint"></div><button class="primary game-action" id="memAgain">फिर खेलें</button>';
+ area.querySelector('#memAgain').onclick=()=>openGame('memory');
+ area.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{if(lock||b.disabled||b.textContent!=='❔')return;b.textContent=b.dataset.v;if(!first){first=b;return}if(first.dataset.v===b.dataset.v){first.disabled=true;b.disabled=true;first=null;found++;if(found===4){award('memory_match',5);area.querySelector('#memmsg').textContent='शाबाश! +5 पॉइंट्स मिले।'}}else{lock=true;let prev=first;first=null;setTimeout(()=>{prev.textContent='❔';b.textContent='❔';lock=false},650)}});
+}
+function wordGame(area){
+ area.innerHTML='<p class="hint">अक्षरों को सही क्रम में लगाकर शब्द बनाइए। सही जवाब पर +10 पॉइंट्स।</p><h2>तस्वीर: ☀️</h2><p>अक्षर: <b>र, सू</b></p><input id="wordAnswer" placeholder="अपना जवाब लिखें" style="width:100%;padding:13px;margin:8px 0;border-radius:10px;border:1px solid #62447f;background:#160e25;color:white"><button class="primary game-action" id="wordCheck">जवाब जाँचें</button><div id="wordMsg" class="hint"></div>';
+ area.querySelector('#wordCheck').onclick=()=>{let v=area.querySelector('#wordAnswer').value.trim(),m=area.querySelector('#wordMsg');if(v==='सूरज'||v.toLowerCase()==='suraj'){award('quiz_correct',10);m.textContent='सही! +10 पॉइंट्स'}else{m.textContent='फिर कोशिश करो।'}};
+}
+function numberGame(area){
+ area.innerHTML='<p class="hint">3 + 4 = ? सही जवाब पर +10 पॉइंट्स।</p>'+[6,7,8,9].map(v=>'<button class="answer" data-n="'+v+'">'+v+'</button>').join('')+'<div id="numMsg" class="hint"></div>';
+ area.querySelectorAll('.answer').forEach(b=>b.onclick=()=>{if(Number(b.dataset.n)===7){award('quiz_correct',10);area.querySelector('#numMsg').textContent='सही! +10 पॉइंट्स';area.querySelectorAll('.answer').forEach(x=>x.disabled=true)}else{area.querySelector('#numMsg').textContent='फिर कोशिश करो'}});
+}
+updat
